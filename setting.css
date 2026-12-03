@@ -1,0 +1,158 @@
+[hidden] {
+    display: none !important;
+}
+
+.section-title {
+    margin: 0 0 6px;
+    font-size: 17px;
+}
+
+.profile-title {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+}
+
+.section-note {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.seg,
+.chips {
+    position: relative;
+}
+
+/* 得意・苦手の1項目 */
+.skill-item {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.skill-item:first-child {
+    padding-top: 0;
+}
+
+.skill-item .skill {
+    padding: 0;
+    border: none;
+}
+
+/* 5段階のボタン */
+.seg-5 label {
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 12px;
+}
+
+.detail-toggle {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.skill-detail {
+    margin-top: 12px;
+    padding: 14px;
+    background: #faf7ff;
+    border-radius: 12px;
+}
+
+.detail-label {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.detail-label:not(:first-child) {
+    margin-top: 14px;
+}
+
+.skill-detail input[type="text"] {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    font-size: 16px;
+}
+
+/* 理由の選択(複数選択) */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chips input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.chips label {
+    display: inline-block;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: white;
+    color: var(--muted);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.chips input:checked + label {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.chips input:focus-visible + label {
+    outline: 3px solid #cbb9ee;
+    outline-offset: 1px;
+}
+
+/* 勉強のしかた */
+.profile-field {
+    margin-bottom: 18px;
+}
+
+.profile-field > label,
+.profile-field > .detail-label {
+    display: block;
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.profile-field select {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    font-size: 16px;
+}
+
+.profile-field .seg {
+    display: flex;
+}
+
+.profile-field .seg label {
+    flex: 1;
+    min-width: 0;
+}
+
+@media (max-width: 600px) {
+    .seg-5 label {
+        padding: 8px 2px;
+        font-size: 11px;
+    }
+}
