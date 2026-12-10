@@ -687,6 +687,108 @@ td button {
 }
 
 
+/* ハンバーガーメニュー */
+.menu-toggle {
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 10px;
+    background: none;
+    cursor: pointer;
+}
+
+.menu-toggle:hover {
+    background: var(--primary-light);
+}
+
+.menu-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--primary);
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+/* 開いている間は × */
+.menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle.open span:nth-child(2) { opacity: 0; }
+.menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(30, 20, 45, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s, visibility 0.25s;
+}
+
+.menu-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 右からスライドするメニュー */
+.side-menu {
+    position: fixed;
+    top: calc(var(--header-h) + env(safe-area-inset-top));
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    width: min(280px, 80%);
+    padding: 12px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    background: white;
+    border-left: 1px solid var(--border);
+    box-shadow: -8px 0 30px rgba(76, 53, 112, 0.1);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.25s, visibility 0.25s;
+}
+
+.side-menu.open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.side-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 12px;
+    margin-bottom: 4px;
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.side-link:hover {
+    background: var(--primary-light);
+}
+
+.side-link.current {
+    background: var(--primary);
+    color: white;
+}
+
+.side-icon {
+    width: 24px;
+    text-align: center;
+}
+
+
 @media screen and (max-width: 768px) {
 
     /* カレンダー全体は画面幅に収める */
