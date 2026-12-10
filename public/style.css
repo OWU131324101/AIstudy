@@ -116,12 +116,6 @@ button, a {
     font-size: 18px;
 }
 
-/* カレンダー */
-#calendar {
-    width: 100%;
-    min-width: 0;
-}
-
 .fc {
     --fc-border-color: #eee8f5;
     --fc-today-bg-color: #f4efff;
@@ -689,5 +683,41 @@ td button {
 
     .menu-desc {
         display: none;
+    }
+}
+
+
+@media screen and (max-width: 768px) {
+
+    /* カレンダー全体は画面幅に収める */
+    #calendar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* 上部のボタン・期間表示 */
+    #calendar .fc-header-toolbar {
+        width: 100%;
+    }
+
+    /* カレンダー本体のみ横スクロール */
+    #calendar .fc-view-harness {
+        overflow-x: auto;
+    }
+
+    /* カレンダー本体の横幅を確保 */
+    #calendar .fc-view {
+        min-width: 600px;
+    }
+
+    /* 期間表示の文字サイズ */
+    #calendar .fc-toolbar-title {
+        font-size: 16px;
+    }
+
+    /* ボタンのサイズ */
+    #calendar .fc-button {
+        font-size: 12px;
+        padding: 5px 8px;
     }
 }
