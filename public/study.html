@@ -39,6 +39,14 @@
     <ul id="file-list" class="file-list"></ul>
 
     <div class="options">
+      <div class="option note-length">
+        <label for="opt-length">まとめノートの長さ</label>
+        <select id="opt-length">
+          <option value="short">短め（重要ポイントのみ）</option>
+          <option value="normal" selected>標準（基本的な解説）</option>
+          <option value="long">詳しく（具体例や詳細も含む）</option>
+        </select>
+      </div>
       <div class="option">
         <label for="opt-count">予想問題の数</label>
         <select id="opt-count">
@@ -152,7 +160,7 @@
     files.forEach(function (f) { fd.append("files", f); });
     fd.append("count", document.getElementById("opt-count").value);
     fd.append("style", document.getElementById("opt-style").value);
-
+    fd.append("length", document.getElementById("opt-length").value);
     btn.disabled = true;
     btn.classList.add("loading");
     resultEl.hidden = true;

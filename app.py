@@ -392,12 +392,34 @@ STYLE_TEXT = {
     "written": "すべて記述式(written)にする",
 }
 
+LENGTH_TEXT = {
+    "short": (
+        "まとめノートは500〜1000文字程度を目安とする。"
+        "見出しは3〜5個とし、特に重要な内容に絞る。"
+        "各見出しの箇条書きは2〜3個程度にする。"
+    ),
+    "normal": (
+        "まとめノートは1500〜2500文字程度を目安とする。"
+        "見出しは5〜8個とし、重要事項と基本的な解説を含める。"
+        "各見出しの箇条書きは3〜5個程度にする。"
+    ),
+    "long": (
+        "まとめノートは3000〜5000文字程度を目安とする。"
+        "見出しは8〜15個程度とし、資料の内容を幅広く整理する。"
+        "用語の定義、仕組み、具体例、違い、注意点も詳しく説明する。"
+    ),
+}
+
 STUDY_INSTRUCTIONS = """あなたは大学のテスト対策をサポートするアシスタントです。
 添付された授業資料(PDF・テキスト・画像)だけを根拠に、テスト前に見返せるまとめノートと予想問題を日本語で作ってください。
 
 まとめノート:
 - title は資料全体の主題。
-- sections は資料の流れに沿った3〜8個の見出しで、points は短く覚えやすい箇条書きにする。
+- sections は資料の流れに沿った見出しで構成する。
+- 見出しの数、文章量、説明の詳しさは指定された長さに従う。
+- points は理解しやすい箇条書きにする。
+- 文字数はまとめノート全体（見出し、箇条書き、重要用語を含む）の目安とする。
+- 資料の情報が少ない場合は、無理に文章を増やさない。
 - keywords にはテストに出そうな重要用語とその意味を入れる。
 
 予想問題:
@@ -454,6 +476,11 @@ def generate():
     if style not in STYLE_TEXT:
         style = "mixed"
 
+    length = request.form.get("length", "normal")
+
+    if length not in LENGTH_TEXT:
+        length = "normal"
+
     content = []
     total = 0
     for storage in uploads:
@@ -468,9 +495,12 @@ def generate():
         return error_response("ファイルの合計サイズが大きすぎます。", 413)
 
     content.append({
-        "type": "input_text",
-        "text": f"予想問題は{count}問。形式:{STYLE_TEXT[style]}。",
-    })
+    "type": "input_text",
+    "text": (
+        f"まとめノートの長さと詳しさ：{LENGTH_TEXT[length]}\n"
+        f"予想問題は{count}問。形式:{STYLE_TEXT[style]}。"
+    ),
+})
 
     try:
         result = call_model(
